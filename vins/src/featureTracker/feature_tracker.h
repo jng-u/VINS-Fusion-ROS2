@@ -11,7 +11,7 @@
 
 #pragma once
 
-#define GPU_MODE 1
+#undef GPU_MODE 
 
 
 #include <cstdio>
