@@ -19,7 +19,8 @@ class Camera
         MEI,
         PINHOLE,
         PINHOLE_FULL,
-        SCARAMUZZA
+        SCARAMUZZA,
+        EUCM
     };
 
     class Parameters

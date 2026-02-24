@@ -240,19 +240,26 @@ void cam_switch_callback(const std_msgs::msg::Bool::SharedPtr switch_msg)
 int main(int argc, char **argv)
 {
     rclcpp::init(argc, argv);
-	auto n = rclcpp::Node::make_shared("vins_estimator");
+    rclcpp::NodeOptions options;
+    options.allow_undeclared_parameters(true);
+    options.automatically_declare_parameters_from_overrides(true);
+	auto n = rclcpp::Node::make_shared("vins_estimator", options);
     // ros::console::set_logger_level(ROSCONSOLE_DEFAULT_NAME, ros::console::levels::Info);
 
-    if(argc != 2)
-    {
-        printf("please intput: rosrun vins vins_node [config file] \n"
-               "for example: rosrun vins vins_node "
-               "~/catkin_ws/src/VINS-Fusion/config/euroc/euroc_stereo_imu_config.yaml \n");
-        return 1;
-    }
+    // if(argc != 2)
+    // {
+    //     printf("please intput: rosrun vins vins_node [config file] \n"
+    //            "for example: rosrun vins vins_node "
+    //            "~/catkin_ws/src/VINS-Fusion/config/euroc/euroc_stereo_imu_config.yaml \n");
+    //     return 1;
+    // }
 
-    string config_file = argv[1];
-    printf("config_file: %s\n", argv[1]);
+    string config_file = "";
+    if(argc > 1)
+        config_file = argv[1];
+    n->get_parameter<std::string>("config_path", config_file);
+
+    printf("config_file: %s\n", config_file);
 
     readParameters(config_file);
     estimator.setParameter();

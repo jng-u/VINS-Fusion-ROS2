@@ -17,7 +17,8 @@ double GYR_N, GYR_W;
 std::vector<Eigen::Matrix3d> RIC;
 std::vector<Eigen::Vector3d> TIC;
 
-Eigen::Vector3d G{0.0, 0.0, 9.8};
+// Eigen::Vector3d G{0.0, 0.0, 9.8};
+Eigen::Vector3d G{0.0, 0.0, 0.0};
 
 int USE_GPU;
 int USE_GPU_ACC_FLOW;
@@ -108,7 +109,7 @@ void readParameters(std::string config_file)
         ACC_W = fsSettings["acc_w"];
         GYR_N = fsSettings["gyr_n"];
         GYR_W = fsSettings["gyr_w"];
-        G.z() = fsSettings["g_norm"];
+        G.x() = fsSettings["g_norm"];
     }
 
     SOLVER_TIME = fsSettings["max_solver_time"];

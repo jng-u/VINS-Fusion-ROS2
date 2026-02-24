@@ -7,6 +7,7 @@
 #include "camodocal/camera_models/PinholeCamera.h"
 #include "camodocal/camera_models/PinholeFullCamera.h"
 #include "camodocal/camera_models/ScaramuzzaCamera.h"
+#include "camodocal/camera_models/EucmCamera.h"
 
 #include "ceres/ceres.h"
 
@@ -77,6 +78,17 @@ CameraFactory::generateCamera( Camera::ModelType modelType, const std::string& c
             camera->setParameters( params );
             return camera;
         }
+        case Camera::EUCM:
+        {
+            EucmCameraPtr camera( new EucmCamera );
+
+            EucmCamera::Parameters params = camera->getParameters( );
+            params.cameraName( )                 = cameraName;
+            params.imageWidth( )                 = imageSize.width;
+            params.imageHeight( )                = imageSize.height;
+            camera->setParameters( params );
+            return camera;
+        }
         case Camera::MEI:
         default:
         {
@@ -128,6 +140,10 @@ CameraFactory::generateCameraFromYamlFile( const std::string& filename )
         {
             modelType = Camera::PINHOLE_FULL;
         }
+        else if ( boost::iequals( sModelType, "eucm" ) )
+        {
+            modelType = Camera::EUCM;
+        }
         else
         {
             std::cerr << "# ERROR: Unknown camera model: " << sModelType << std::endl;
@@ -169,6 +185,15 @@ CameraFactory::generateCameraFromYamlFile( const std::string& filename )
             OCAMCameraPtr camera( new OCAMCamera );
 
             OCAMCamera::Parameters params = camera->getParameters( );
+            params.readFromYamlFile( filename );
+            camera->setParameters( params );
+            return camera;
+        }
+        case Camera::EUCM:
+        {
+            EucmCameraPtr camera( new EucmCamera );
+
+            EucmCamera::Parameters params = camera->getParameters( );
             params.readFromYamlFile( filename );
             camera->setParameters( params );
             return camera;
